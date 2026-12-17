@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Awareness Lab</title>
+<meta name="claude:search" content="An interactive AI awareness workshop page for first-year students and staff. It has a vague versus structured prompt comparison, a token splitter and next-word predictor, a spot-the-hallucination game, a myth versus fact quiz with a score, a student and staff topic toggle, and a take-home sheet. Dark charcoal design with dusty purple and gold and an animated neural network banner at the top.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style (1).css">
+</head>
+<body>
+<header><div class="wrap"><div class="brand">AI Awareness Lab</div>
+<nav><a href="#topics">Topics</a><a href="#prompts">Prompt lab</a><a href="#tokens">Tokens and prediction</a><a href="#spot">Spot the fake</a><a href="#quiz">Quiz</a><a href="#sheet">Take-home sheet</a></nav></div></header>
+
+<main>
+<div class="hero"><div class="wrap"><canvas id="nn" role="img" aria-label="Animation of a small neural network. Signals travel through the layers and light up the word Paris as the predicted next word."></canvas><p class="stat" style="margin:0 0 40px">A toy network predicting the word after “The capital of France is”. Illustration only.</p><div>
+<h1>AI doesn’t know.<br>It predicts.</h1>
+<div id="hero-tk" aria-label="The sentence “AI reads text in small pieces” split into tokens"></div>
+<p class="lede">A 45-minute workshop for first-year students and staff. Try each demo below, correct three common myths, and leave with a one-page sheet of good habits.</p>
+<p class="mu" style="margin:26px 0 10px">Who is this session for?</p>
+<div class="seg" role="group" aria-label="Choose audience"><button class="on" data-a="aud" data-v="s">Students</button><button data-a="aud" data-v="f">Staff</button></div>
+</div>
+</div></div>
+
+<section id="topics"><div class="wrap">
+<h2>What the session covers</h2>
+<p class="mu" style="max-width:600px">Showing priorities for <b class="gold" id="tn">Students</b>. Switch audience above and the order changes. “Essential” topics are covered for everyone in that group.</p>
+<div id="tl" style="margin-top:18px;max-width:720px"></div>
+</div></section>
+
+<section id="prompts"><div class="wrap">
+<h2>Prompt lab: vague versus structured</h2>
+<p class="mu" style="max-width:620px">Same question, two prompts. Pick a question and run both. Outputs are pre-written samples so the demo works offline.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px"><select id="pq" class="in" style="max-width:300px" aria-label="Question"><option value="0">Explain tokens</option><option value="1">Explain AI hallucinations</option></select><button class="btn solid" data-a="run">Run both prompts</button></div>
+<div class="grid" id="pg"></div>
+<div class="tags" aria-label="Structure of a good prompt"><span>Role</span><span>Task</span><span>Audience</span><span>Format</span><span>Limits</span></div>
+</div></section>
+
+<section id="tokens"><div class="wrap">
+<h2>Tokens and next-word prediction</h2>
+<p class="mu" style="max-width:620px">AI reads text as small pieces called tokens, then predicts which piece is most likely to come next. Type anything to see it split. This splitter is simplified; real models use learned vocabularies.</p>
+<div class="card">
+<label for="ti" class="mu">Your text</label>
+<input id="ti" class="in" value="Unbelievable! AI reads text in tiny pieces." style="margin:6px 0 14px">
+<div id="to" aria-live="polite"></div>
+<p class="stat" id="tc"></p>
+</div>
+<div class="card">
+<h3>Be the model: what comes next?</h3>
+<p class="mu" style="margin:6px 0 14px">Probabilities are illustrative, made up for teaching. The AI does not look up the truth; it picks likely words.</p>
+<div class="seg sm" id="pp"></div>
+<div class="sent" id="ps"></div>
+<div id="pb"></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px"><button class="btn solid" data-a="ai">Let the AI pick a word</button><span class="mu" id="pm" aria-live="polite"></span></div>
+</div>
+</div></section>
+
+<section id="spot"><div class="wrap">
+<h2>Spot the hallucination</h2>
+<p class="mu" style="max-width:620px">AI answers sound equally confident whether they are right or wrong. Find the false sentence.</p>
+<div class="card" id="sp"></div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+<h2>Myth or fact</h2>
+<p class="mu" style="max-width:620px">Five statements. Our success target after the session is 4 out of 5.</p>
+<div class="card" id="qz"></div>
+</div></section>
+
+<section id="sheet"><div class="wrap">
+<h2>Take-home sheet</h2>
+<p class="mu noprint" style="max-width:620px">One page for <b class="gold" id="sn">students</b>. It follows the audience you chose above.</p>
+<div class="card sheet" id="sh"></div>
+<div class="noprint" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px"><button class="btn solid" data-a="copy">Copy sheet text</button><span class="mu" id="cm" aria-live="polite"></span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Case Study no. 177, AI Tools and Prompt Engineering. Built with HTML, CSS and JavaScript. AI tool used: Claude (to draft the page and the sample outputs). No live AI calls; all sample outputs and probabilities are pre-written for a reliable demo.</div></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
